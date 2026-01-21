@@ -2,9 +2,9 @@
 
 These scripts allow a user with an arbitrarily structured sparse skew-symmetric matrix $S^\top = -S$ to find the sign of its Pfaffian, $\textrm{sign}[\textrm{Pf}(S)]$. This code does not directly find the Pfaffian itself, but this could be found by coupling the output of this code with existing methods for finding the determinant of sparse matrices, as $\textrm{Pf}(S) = \textrm{sign}[\textrm{Pf}(S)] \sqrt{\textrm{det}(S)}$.
 
-The mathematics and computational strategies used in this code, as well as some examples of its use in systems relevant to materials science and nanophotonics, are discussed in [this arXiv manuscript](), and we would appreciate a citation if you use this code. Our scripts are built upon the Tacho matrix factorization algorithms within the [Trilinos Project](https://trilinos.github.io/), adapted for skew-symmetric matrices following the approach by [Duff](https://www.sciencedirect.com/science/article/pii/S0377042708002203).
+The mathematics and computational strategies used in this code, as well as some examples of its use in systems relevant to materials science and nanophotonics, are discussed in [arXiv:2601.13598](https://arxiv.org/abs/2601.13598), and we would appreciate a citation if you use this code. Our scripts are built upon the Tacho matrix factorization algorithms within the [Trilinos Project](https://trilinos.github.io/), adapted for skew-symmetric matrices following the approach by [Duff](https://www.sciencedirect.com/science/article/pii/S0377042708002203).
 
-At present, this code only works for real sparse skew-symmetric matrices, i.e., where all of the elements are real numbers. For physically relevant calculations, the relevant matrix $M$ is both Hermitian $M^\dagger = M$ and skew-symmetric $M^\top = -M$, meaning that $M$ is purely imaginary. In this case, this code should be used on $S = iM$, noting that for $M$ with size $2n \times 2n$, $\textrm{Pf}(M) = (-i)^n \textrm{Pf}(S)$, see further discussion in section 3B of [the arXiv manuscript]().
+At present, this code only works for real sparse skew-symmetric matrices, i.e., where all of the elements are real numbers. For physically relevant calculations, the relevant matrix $M$ is both Hermitian $M^\dagger = M$ and skew-symmetric $M^\top = -M$, meaning that $M$ is purely imaginary. In this case, this code should be used on $S = iM$, noting that for $M$ with size $2n \times 2n$, $\textrm{Pf}(M) = (-i)^n \textrm{Pf}(S)$, see further discussion in section 3B of [arXiv:2601.13598](https://arxiv.org/abs/2601.13598).
 
 This code requires the user to have access to MATLAB and is used by opening a MATLAB terminal with specific external libraries specified. Thus, using these scripts may break your existing MATLAB code with calls to external libraries. For such cases, we recommend the annoying, but straightforward, approach of simply running this step separately and then resuming your calculation in a standard MATLAB terminal.
 
@@ -199,13 +199,13 @@ local_gap = abs(eigs(S_t,1,'sm'));
 ```
 which, in our experience, can be run without difficulty from within the `tacho_matlab` terminal.
 
-### Figure 2 of arXiv:2601.?????
+### Figure 2 of arXiv:2601.13598
 
-To regenerate the local topological invariant data shown in figure 2 of arXiv:2601.?????, run `conf_tacho_tb.m` in `fig2/`. You can compare these results against a dense matrix algorithm for finding the Pfaffian's sign by commenting out the calls to `get_sign_tacho` and uncommenting the calls to `func_sign_pf`.
+To regenerate the local topological invariant data shown in figure 2 of [arXiv:2601.13598](https://arxiv.org/abs/2601.13598), run `conf_tacho_tb.m` in `fig2/`. You can compare these results against a dense matrix algorithm for finding the Pfaffian's sign by commenting out the calls to `get_sign_tacho` and uncommenting the calls to `func_sign_pf`.
 
-### Figure 4 of arXiv:2601.?????
+### Figure 4 of arXiv:2601.13598
 
-To regenerate the energy-resolved fragile topological invariant data shown in figure 4 of arXiv:2601.?????, run `get_main_localizer_skew_E_sweep.m` in `fig4/` as
+To regenerate the energy-resolved fragile topological invariant data shown in figure 4 of [arXiv:2601.13598](https://arxiv.org/abs/2601.13598), run `get_main_localizer_skew_E_sweep.m` in `fig4/` as
 ```
 get_main_localizer_skew_E_sweep(data_fname='ab2_rod_v_sq_02p50_02p50_50_mat.mat');
 ```
